@@ -1,8 +1,8 @@
 # Runbook · Informe Semanal de Soporte · INCOMELEC
 
-Operación real. Seis corridas por semana: martes y miércoles a las 12:52,
-14:52 y 16:52 (hora de Bogotá). La primera que encuentre el insumo publica;
-las demás salen en silencio.
+Operación real. **Una sola corrida por semana: martes 12:52 (hora de
+Bogotá).** No hay franjas de respaldo: si esa corrida no encuentra el
+insumo, nadie más lo recoge, así que avisa en vez de callarse.
 
 El reloj de la máquina está en UTC. Saca la hora local con
 `TZ=America/Bogota date '+%Y-%m-%dT%H:%M'` y nunca escribas en el informe
@@ -22,9 +22,13 @@ varían**: pueden ser espacios o guiones bajos. No descartes un PDF por eso;
 lo que importa son los ocho dígitos iniciales, que son la fecha del corte en
 formato DDMMAAAA.
 
-- **No llegó** → termina en silencio. No avises.
+- **No llegó** → **avisa**: di que el informe de esta semana no llegó y que
+  hay que reclamarlo y correrlo a mano. No publiques, no envíes el correo,
+  no toques la Bitácora y no programes reintentos. (Antes esta salida era
+  en silencio porque venían más franjas detrás; ya no las hay.)
 - **Llegó, pero su corte ya está publicado** en `semana.corte` de
-  `SOPORTE SEMANAL/index.html` → termina en silencio.
+  `SOPORTE SEMANAL/index.html` → termina en silencio. Es el caso de que
+  alguien lo haya publicado a mano.
 - **Su corte es anterior al publicado** → no publiques y avisa. Nunca
   retrocedas el corte.
 
@@ -153,6 +157,13 @@ despliegue antes de cinco minutos. Comprueba que
 el corte nuevo. Esa es la URL a la que apunta el botón del correo. **Si no
 sirve todavía el contenido nuevo, no envíes el correo**: avisa que el
 despliegue no llegó.
+
+**No poder comprobarlo cuenta como despliegue fallido.** El 26-nov-2026 el
+proxy de salida rechazó `incomelec-soporte.pages.dev` con 403 («host no
+permitido») y WebFetch se quedó esperando una aprobación que nadie podía
+dar en una corrida automática. En ese caso tampoco se envía el correo ni se
+toca la Bitácora: se avisa nombrando el motivo exacto, para que se arregle
+el permiso del dominio en Configuración › Capacidades de la cuenta.
 
 ## Paso 7 · Correo al área de soporte
 
