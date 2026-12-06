@@ -109,6 +109,7 @@ button{font-family:inherit;color:inherit}
 .sc-box{background:rgb(255 255 255 / .12);border-radius:14px;padding:11px 12px}
 .sc-box span{display:block;font-size:11.5px;font-weight:700;color:rgb(255 255 255 / .85)}
 .sc-box strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.15;margin:3px 0 4px;white-space:nowrap}
+.sc-box strong small{display:block;font-size:13px;font-weight:700;letter-spacing:0;margin-top:2px;color:rgb(255 255 255 / .9)}
 .sc-box em{display:block;font-style:normal;font-size:11.5px;color:rgb(255 255 255 / .85);line-height:1.35}
 
 .main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -643,7 +644,7 @@ const CORTE_AB_DM=CORTE_AB.replace(/\s+\d{4}$/,'');
 document.addEventListener('DOMContentLoaded',()=>{
   const g=id=>document.getElementById(id);
   if(g('sc-pill')) g('sc-pill').textContent=DATA.semana.label;
-  if(g('sc-corte')) g('sc-corte').textContent=`${DATA.semana.actualizado||CORTE} · ${DATA.semana.horaAct||DATA.semana.hora}`;
+  if(g('sc-corte')){ const sc=g('sc-corte'), hr=document.createElement('small'); sc.textContent=DATA.semana.actualizado||CORTE; hr.textContent=DATA.semana.horaAct||DATA.semana.hora; sc.appendChild(hr); }
   if(g('sc-detalle')) g('sc-detalle').textContent=`${DATA.abiertosKpi.total} abiertos al ${CORTE_AB_DM} · noviembre lleva ${DATA.flujo.ingresados[NOV]} ingresados y ${DATA.flujo.cerradosTotal[NOV]} cerrados`;
   if(g('pie-fuente')) g('pie-fuente').textContent=`Fuente: Informe de Soporte Incomelec (Power BI) · ${DATA.semana.label.toLowerCase()} (corte ${CORTE_DM} · ${DATA.semana.hora}; actualizado ${DATA.semana.actualizado||CORTE} · ${DATA.semana.horaAct||DATA.semana.hora}). Octubre con cierre de mes completo; noviembre al corte.`;
 });
