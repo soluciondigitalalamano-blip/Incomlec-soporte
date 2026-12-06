@@ -513,6 +513,8 @@ tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--line)}
    ===================================================================== */
 const DATA = {
   semana:{label:'Semana 24 – 30 nov 2026',corte:'30 nov 2026',hora:'04:00',
+    // Fecha y hora en que quedó actualizado el portal del informe.
+    actualizado:'4 dic 2026',horaAct:'4:00 p. m.',
     // La página «INFORME TICKETS ABIERTOS» viene al corte: corteAbiertos = corte.
     corteAbiertos:'30 nov 2026',
     // Consolidado diario: el export del 30 nov tampoco trae la página «CONSOLIDADO DIARIOS»,
@@ -641,9 +643,9 @@ const CORTE_AB_DM=CORTE_AB.replace(/\s+\d{4}$/,'');
 document.addEventListener('DOMContentLoaded',()=>{
   const g=id=>document.getElementById(id);
   if(g('sc-pill')) g('sc-pill').textContent=DATA.semana.label;
-  if(g('sc-corte')) g('sc-corte').textContent=CORTE;
+  if(g('sc-corte')) g('sc-corte').textContent=`${DATA.semana.actualizado||CORTE} · ${DATA.semana.horaAct||DATA.semana.hora}`;
   if(g('sc-detalle')) g('sc-detalle').textContent=`${DATA.abiertosKpi.total} abiertos al ${CORTE_AB_DM} · noviembre lleva ${DATA.flujo.ingresados[NOV]} ingresados y ${DATA.flujo.cerradosTotal[NOV]} cerrados`;
-  if(g('pie-fuente')) g('pie-fuente').textContent=`Fuente: Informe de Soporte Incomelec (Power BI) · ${DATA.semana.label.toLowerCase()} (corte ${CORTE_DM} · ${DATA.semana.hora}). Octubre con cierre de mes completo; noviembre al corte.`;
+  if(g('pie-fuente')) g('pie-fuente').textContent=`Fuente: Informe de Soporte Incomelec (Power BI) · ${DATA.semana.label.toLowerCase()} (corte ${CORTE_DM} · ${DATA.semana.hora}; actualizado ${DATA.semana.actualizado||CORTE} · ${DATA.semana.horaAct||DATA.semana.hora}). Octubre con cierre de mes completo; noviembre al corte.`;
 });
 F.cerradosAntiguos=F.cerradosTotal.map((t,i)=>t-F.cerradosNuevos[i]);
 const sum=a=>a.reduce((s,v)=>s+(v||0),0);
@@ -1110,7 +1112,7 @@ const RENDER={resumen:renderResumen,flujo:renderFlujo,backlog:renderBacklog,ans:
 /* =====================================================================
    7. NAVEGACIÓN, BÚSQUEDA, TEMA, ALERTAS
    ===================================================================== */
-function renderPeriod(){$('#mfilter').innerHTML=`<span class="mf-l">${ic('calendar')}Periodo</span><div class="mf-chips"><span class="mf" aria-current="true" style="background:var(--accent);color:var(--on-accent);cursor:default">${DATA.semana.label}</span></div><span class="mf-note">Corte ${DATA.semana.corte.replace(' 2026','')} · ${DATA.semana.hora}</span>`;}
+function renderPeriod(){$('#mfilter').innerHTML=`<span class="mf-l">${ic('calendar')}Periodo</span><div class="mf-chips"><span class="mf" aria-current="true" style="background:var(--accent);color:var(--on-accent);cursor:default">${DATA.semana.label}</span></div><span class="mf-note">Actualizado ${(DATA.semana.actualizado||DATA.semana.corte).replace(' 2026','')} · ${DATA.semana.horaAct||DATA.semana.hora}</span>`;}
 function buildNav(){$('#nav').insertAdjacentHTML('beforeend',VIEWS.map(v=>`<button class="nav-btn" data-view="${v.id}">${ic(v.i)}<span>${v.l}</span>${v.n?`<span class="count">${v.n}</span>`:''}</button>`).join(''));$$('.nav-btn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));}
 function moveInd(){const a=$('#nav .nav-btn[aria-current="page"]'),ind=$('#navInd');if(!a){ind.style.opacity=0;return;}ind.style.opacity=1;ind.style.transform=`translateY(${a.offsetTop}px)`;ind.style.height=a.offsetHeight+'px';}
 function go(id,push=true){const swap=()=>{STATE.view=id;$$('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+id));$$('.nav-btn').forEach(b=>{if(b.dataset.view===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});moveInd();
